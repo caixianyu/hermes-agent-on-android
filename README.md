@@ -41,6 +41,7 @@ One APK installs Ubuntu and Hermes Agent in an isolated proot environment. You g
 - **International**: subscribe through [Google Play](https://play.google.com/store/apps/details?id=com.hermes.installer), or watch a rewarded ad to unlock a full ad-free day.
 - After the trial, the international edition keeps working with ads; the China edition uses activation codes.
 - Need a model key? See the [free API key guide](https://hanhanhu.cn/free-api.html). You can also bring your own provider.
+- Available on Google Play / APKPure / Uptodown
 
 ## Requirements
 
