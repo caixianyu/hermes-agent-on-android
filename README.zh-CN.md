@@ -13,37 +13,38 @@
 > [!NOTE]
 > **非官方应用。** 与 Nous Research 无隶属、背书或赞助关系。Hermes Agent 是 Nous Research 的项目。应用在 Google Play 上的名称是 **Goofy Tiger for Hermes Agent**。
 
-一个 APK 就能在手机上装好 [Hermes Agent](https://hermes-agent.nousresearch.com/docs)：在独立的 proot 沙箱里安装 Ubuntu，部署并替你启动 Agent。你会得到 Web 控制台和 App 内终端对话，也可以在微信、飞书、Telegram、WhatsApp 里直接和 Agent 聊天。无需 root，无需云服务器，无需 SSH 隧道，不敲一行命令。
+一个 APK 就能在手机上装好 [Hermes Agent](https://hermes-agent.nousresearch.com/docs)：在独立的 proot 沙箱里安装 Ubuntu，部署并替你启动 Agent。你会得到 Web 控制台和 App 内终端对话，微信、飞书、企业微信、Telegram、WhatsApp 扫一下码就能连上，直接在这些 App 里和 Agent 聊天。无需 root，无需云服务器，无需 SSH 隧道，不敲一行命令。
 
-<p align="center">
-  <img src="docs/images/ready-screen-zh.jpg" alt="应用首页：已就绪，你的 AI 助手已经在手机上运行，下方有 Agent对话 按钮" width="260">
-  &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/connect-chat-apps-zh.jpg" alt="连接你的聊天软件页面：绑定 WhatsApp、Telegram、微信或飞书" width="260">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/install-zh.jpg" alt="安装页：一键装好你的 AI 助手，下方有一键安装按钮" width="240"><br><sub>1. 点 <b>一键安装</b></sub></td>
+    <td align="center" valign="top"><img src="docs/images/ready-screen-zh.jpg" alt="应用首页：已就绪，你的 AI 助手已经在手机上运行，下方有 Agent对话 按钮" width="240"><br><sub>2. 点 <b>Agent对话</b></sub></td>
+  </tr>
+</table>
 
 ## 为什么选它
 
 - **无需 root，无需 Termux，无需命令行。** Ubuntu 跑在 App 私有目录的 proot 沙箱里，不改动手机系统。
-- **一键安装。** 自动下载 Ubuntu 镜像、部署 Hermes Agent、恢复预设配置并启动网关，全程跟着提示点即可。
+- **一键安装。** 点 **一键安装**，App 自动下载 Ubuntu 镜像、部署 Hermes Agent、恢复预设配置并启动网关。通常 5 分钟内完成，期间可以切到别的 App。
 - **真 Agent，不是聊天壳。** 完整的 Ubuntu 环境，带 TUI 终端对话、工具、技能、会话与记忆。
-- **9119 端口的 Web 控制台。** 在手机浏览器或同一局域网的电脑上管理配置、模型和对话。
-- **在你常用的 App 里聊天。** 在 App 里直接绑定微信、飞书、Telegram、WhatsApp；Discord、Slack 可以在控制台里配置。微信用 `/weixin-login` 一条命令绑定。
+- **9119 端口的 Web 控制台。** 在手机浏览器或同一局域网的电脑上管理对话、会话、文件、模型、日志、定时任务（cron）、技能、插件和 MCP。
+- **在你常用的 App 里聊天。** 在 App 里扫码就能连上微信、飞书、企业微信、Telegram、WhatsApp。飞书和企业微信由 App 替你创建机器人，不用手动建应用。
 - **后台常驻。** 前台服务 + WakeLock + 看门狗，让网关在后台持续运行。
-- **内置模型。** 预置默认模型，不用自己申请 API Key 就能开始；也可以换成任意 OpenAI 兼容接口。
+- **内置免费模型。** 已经配好免费 API，不用注册，也不用填密钥。想用自己的模型也行：支持任意 OpenAI 兼容接口，或本地 Ollama。
 - **为普通人设计。** 14 种语言、全程引导，分国内版和国际版。
 
 ## 安装
 
 1. **获取 App。** 到 [Releases](../../releases) 下载最新 APK；国际版也可以在 [Google Play](https://play.google.com/store/apps/details?id=com.hermes.installer&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Drepo) 安装。直接安装 APK 时，需要先允许「安装未知来源应用」。
-2. **打开 App，按提示完成安装。** 首次安装需要下载约 410–470 MB，建议连接 Wi-Fi。
+2. **打开 App，点「一键安装」。** 通常 5 分钟内完成，期间可以切到别的 App。需要下载约 410–470 MB，建议连接 Wi-Fi。
 3. **点「Agent对话」。** 首页显示「已就绪」后，点 **Agent对话**，会自动登录。
-4. **可选：绑定聊天软件。** 点 **连接你的聊天软件**，就能在微信、飞书、Telegram、WhatsApp 里和 Agent 对话。
+4. **可选：绑定聊天软件。** 点 **连接你的聊天软件**，选择微信、飞书、企业微信、Telegram 或 WhatsApp，扫码即可。
 
 ### 安装过程中发生了什么
 
-1. App 自动下载 Ubuntu rootfs 与 Hermes 备份包。
-2. 部署 Hermes Agent，恢复预设配置与技能，并启动 `hermes gateway` 和 `hermes dashboard`。
-3. 打开 Web 控制台或内置对话即可使用，不需要任何终端操作。
+1. **下载组件。** App 自动下载 Ubuntu rootfs 与 Hermes 备份包。
+2. **配置运行环境和免费模型。** 部署 Hermes Agent，恢复预设配置与技能。
+3. **启动。** 启动 `hermes gateway` 和 `hermes dashboard`，并校验授权。首页显示「已就绪」后，打开 Web 控制台或内置对话即可使用，不需要任何终端操作。
 
 ## 运行环境
 
@@ -55,8 +56,8 @@
 
 - **试用。** 新用户享 **3 天免费试用**。
 - **国内版。** [hanhanhu.cn](http://hanhanhu.cn) ¥10/月，支持微信 / 支付宝，付款后获得激活码，在 App 内填写即可。
-- **国际版。** 试用结束后可继续免费使用（带广告）。在 Google Play 升级 **Pro** 可去广告，也可以看一段激励广告解锁一段免广告时间。
-- **自己的模型（可选）。** 内置模型不需要 Key；想用自己的服务商，看[免费 API Key 申请指引](https://hanhanhu.cn/free-api.html)。
+- **国际版。** 试用结束后可继续免费使用（带广告）。在 Google Play 升级 **Pro** 可去广告，也可以看一段短广告，换 2 小时免广告时间。
+- **自己的模型（可选）。** 内置免费模型不需要 Key；想用自己的服务商，看[免费 API Key 申请指引](https://hanhanhu.cn/free-api.html)。
 
 ## 常见问题
 
@@ -82,14 +83,14 @@ App 首页会显示控制台地址（在手机自己的浏览器里打开 `http:
 </details>
 
 <details>
-<summary><b>怎么绑定微信、WhatsApp、Telegram、飞书？</b></summary>
+<summary><b>怎么绑定微信、飞书、企业微信、Telegram、WhatsApp？</b></summary>
 
-在首页点 **连接你的聊天软件**，选择平台：
+在首页点 **连接你的聊天软件**，选择平台，然后扫码：
 
-- **WhatsApp：** 扫码关联设备（二维码约每 20 秒刷新一次）。
+- **WhatsApp：** 打开 WhatsApp，依次点 设置 → 已关联的设备 → 关联设备，然后扫描二维码（二维码约每 20 秒刷新一次）。
 - **Telegram：** 在本机点一下即可跳转绑定，或者用其它设备扫码。
-- **微信：** 扫码登录个人微信（二维码可以保存到相册识别）。在聊天里发 `/weixin-login`，一条命令就能绑定微信。
-- **飞书：** 扫码创建机器人，自动配置，不用手动建应用。
+- **微信：** 扫码登录个人微信（二维码可以保存到相册）。也可以在聊天里发 `/weixin-login`。
+- **飞书、企业微信：** 扫码创建机器人，自动配置，不用手动建应用。
 
 </details>
 
@@ -122,4 +123,4 @@ Hermes Agent 运行在你的手机上；对 AI 模型的请求会发给模型服
 
 ---
 
-<sub>Hermes Agent 是 Nous Research 的项目。Android、WhatsApp、Telegram、微信、飞书、Lark、Discord 和 Slack 是各自所有者的商标，在这里仅用于说明兼容性。</sub>
+<sub>Hermes Agent 是 Nous Research 的项目。Android、WhatsApp、Telegram、微信、企业微信、飞书和 Lark 是各自所有者的商标，在这里仅用于说明兼容性。</sub>
