@@ -48,7 +48,7 @@ One APK sets up [Hermes Agent](https://hermes-agent.nousresearch.com/docs) on yo
 
 ### What happens during setup
 
-1. **Download components.** The app downloads the Ubuntu rootfs and the Hermes backup package.
+1. **Download components.** The app downloads the Ubuntu  and the Hermes setup package.
 2. **Set up the runtime and the free model.** It deploys Hermes Agent and restores the preset config and skills.
 3. **Start up.** It starts `hermes gateway` and `hermes dashboard` and verifies the license. When the home screen says **Ready**, open the dashboard or the in-app chat and start talking. No shell is needed.
 
